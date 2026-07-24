@@ -1,0 +1,38 @@
+[
+  {
+    "document_id": "us-usc-18-1030-2024",
+    "source_id": "18/1030",
+    "source_name": "uscode-olrc",
+    "source_type": "official",
+    "jurisdiction": "US",
+    "branch": "legislative",
+    "document_type": "statute_section",
+    "title": "18 U.S.C. § 1030 — Fraud and related activity in connection with computers",
+    "citation": "18 U.S.C. 1030",
+    "status": "in_force",
+    "official_url": "https://uscode.house.gov/view.xhtml?req=18+USC+1030",
+    "text": "Whoever having knowingly accessed a computer without authorization or exceeding authorized access... (illustrative excerpt for the fixture; not the full statutory text).",
+    "version": { "effective_from": "2008-09-26" },
+    "license_notes": "public primary-law source"
+  },
+  {
+    "document_id": "us-case-410-us-113",
+    "source_id": "410us113",
+    "source_name": "govinfo",
+    "source_type": "official",
+    "jurisdiction": "US",
+    "branch": "judicial",
+    "document_type": "opinion",
+    "title": "Roe v. Wade",
+    "citation": "410 U.S. 113",
+    "court": "Supreme Court of the United States",
+    "court_level": "supreme",
+    "precedential": true,
+    "precedential_status": "published",
+    "issued_at": "1973-01-22",
+    "status": "published",
+    "official_url": "https://www.govinfo.gov/app/details/USCOURTS-...",
+    "text": "Illustrative fixture excerpt. Replace with normalized opinion text during ingestion.",
+    "license_notes": "public primary-law source"
+  }
+]

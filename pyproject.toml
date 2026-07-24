@@ -1,0 +1,69 @@
+[project]
+name = "legal-research-engine"
+version = "0.1.0"
+description = "Open-source, source-grounded legal research engine (federal + California)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Legal Research Engine contributors" }]
+
+# The root project is a thin meta-package. Real code lives in the workspace
+# members declared below. Install everything for local dev with:
+#   uv sync --all-packages
+dependencies = [
+    "legal-schema",
+    "citation-parser",
+    "retrieval",
+    "reranker",
+    "source-registry",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+    "types-PyYAML>=6.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/*",
+    "connectors",
+    "pipelines",
+    "apps/api",
+    "apps/mcp-server",
+]
+
+[tool.uv.sources]
+legal-schema = { workspace = true }
+citation-parser = { workspace = true }
+retrieval = { workspace = true }
+reranker = { workspace = true }
+source-registry = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["apps/web", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+# B008: FastAPI's Depends() in argument defaults is the idiomatic pattern.
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+namespace_packages = true
+explicit_package_bases = true
+exclude = ["apps/web"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "connectors", "pipelines", "apps", "evaluations"]
+# Put the repo root on sys.path so `evaluations` (not an installed package) imports.
+pythonpath = ["."]
+asyncio_mode = "auto"

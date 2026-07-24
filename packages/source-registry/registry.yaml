@@ -1,0 +1,396 @@
+# Source registry (spec section 13, Phase 1 + Phase 2 federal audit).
+# One entry per candidate legal data source. Keys match connector directories.
+# test_status starts as "untested"; the Phase 2 audit tooling promotes entries
+# to "sampled" / "validated" / "failing".
+
+- key: uscode-olrc
+  jurisdiction: US
+  branch: legislative
+  material_types: [statute, statute_section]
+  source_name: Office of the Law Revision Counsel (OLRC) U.S. Code XML
+  source_type: official
+  api_available: false
+  bulk_available: true
+  access_methods: [bulk_download]
+  data_formats: [xml, bulk]
+  date_coverage: current + prior release points
+  update_frequency: as enacted (periodic release points)
+  point_in_time_support: true
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: none
+  cost: free
+  redistribution_rights: public primary law (U.S. Code is not copyrightable)
+  connector_difficulty: medium
+  priority: p0
+  test_status: untested
+  base_url: https://uscode.house.gov/download/download.shtml
+  docs_url: https://uscode.house.gov/
+  notes: Canonical federal statutory structure, section text, notes, historical releases.
+
+- key: govinfo
+  jurisdiction: US
+  branch: legislative
+  material_types: [statute, session_law, regulation, opinion]
+  source_name: GovInfo API and bulk data
+  source_type: official
+  api_available: true
+  bulk_available: true
+  access_methods: [api, bulk_download, mcp]
+  data_formats: [xml, pdf, json, bulk]
+  date_coverage: varies by collection
+  update_frequency: daily
+  point_in_time_support: true
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: api_key
+  cost: free
+  redistribution_rights: U.S. government works, generally public domain
+  connector_difficulty: medium
+  priority: p0
+  test_status: untested
+  base_url: https://api.govinfo.gov
+  docs_url: https://api.govinfo.gov/docs/
+  notes: >
+    Statutes at Large, official CFR editions, USCOURTS opinions, U.S. Reports.
+    Official MCP server in public preview (Jan 2026); still keep our own index.
+
+- key: congress
+  jurisdiction: US
+  branch: legislative
+  material_types: [bill, public_law, committee_report, hearing]
+  source_name: Congress.gov API
+  source_type: official
+  api_available: true
+  bulk_available: false
+  access_methods: [api]
+  data_formats: [json, xml]
+  date_coverage: 93rd Congress (1973)-present for most collections
+  update_frequency: daily
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: api_key
+  cost: free
+  connector_difficulty: medium
+  priority: p1
+  test_status: untested
+  base_url: https://api.congress.gov/v3
+  docs_url: https://api.congress.gov/
+  notes: Bills, laws, amendments, reports, hearings, summaries, actions, treaties, Record.
+
+- key: ecfr
+  jurisdiction: US
+  branch: executive
+  material_types: [regulation, regulation_section]
+  source_name: eCFR API
+  source_type: official_historical
+  api_available: true
+  bulk_available: true
+  access_methods: [api, bulk_download]
+  data_formats: [xml, json]
+  date_coverage: point-in-time from ~2017
+  update_frequency: daily
+  point_in_time_support: true
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: none
+  cost: free
+  connector_difficulty: medium
+  priority: p0
+  test_status: untested
+  base_url: https://www.ecfr.gov/api
+  docs_url: https://www.ecfr.gov/developers/documentation/api/v1
+  notes: >
+    Continuously updated but NOT the official legal edition; must display that
+    status. Use GovInfo annual CFR editions for official verification.
+
+- key: federal-register
+  jurisdiction: US
+  branch: executive
+  material_types: [proposed_rule, final_rule, federal_register_notice]
+  source_name: Federal Register API
+  source_type: official
+  api_available: true
+  bulk_available: true
+  access_methods: [api, bulk_download]
+  data_formats: [json, xml]
+  date_coverage: 1994-present
+  update_frequency: daily
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: none
+  cost: free
+  connector_difficulty: low
+  priority: p1
+  test_status: untested
+  base_url: https://www.federalregister.gov/api/v1
+  docs_url: https://www.federalregister.gov/developers/documentation/api/v1
+  notes: Rules, proposed rules, notices, effective dates; links to official GovInfo PDF.
+
+- key: regulations-gov
+  jurisdiction: US
+  branch: executive
+  material_types: [docket, filing]
+  source_name: Regulations.gov API
+  source_type: official_docket
+  api_available: true
+  bulk_available: false
+  access_methods: [api]
+  data_formats: [json]
+  date_coverage: varies
+  update_frequency: daily
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: false
+  full_text_available: true
+  authentication: api_key
+  cost: free
+  rate_limits: per-key quota
+  privacy_concerns: public comments may contain personal identifiers
+  connector_difficulty: medium
+  priority: p2
+  test_status: untested
+  base_url: https://api.regulations.gov/v4
+  docs_url: https://open.gsa.gov/api/regulationsgov/
+  notes: Dockets, supporting documents, public comments, rulemaking records.
+
+- key: supreme-court
+  jurisdiction: US
+  branch: judicial
+  material_types: [opinion, slip_opinion]
+  source_name: Supreme Court website + GovInfo U.S. Reports
+  source_type: official
+  api_available: false
+  bulk_available: true
+  access_methods: [scraping, bulk_download]
+  data_formats: [pdf, html]
+  date_coverage: current slip opinions + historical U.S. Reports
+  update_frequency: per decision day
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: none
+  cost: free
+  connector_difficulty: medium
+  priority: p0
+  test_status: untested
+  base_url: https://www.supremecourt.gov/opinions/opinions.aspx
+  docs_url: https://www.supremecourt.gov/
+  notes: Slip opinions from the Court; final official opinions via U.S. Reports on GovInfo.
+
+- key: courtlistener
+  jurisdiction: US
+  branch: judicial
+  material_types: [opinion, docket, filing]
+  source_name: CourtListener (Free Law Project)
+  source_type: trusted_mirror
+  api_available: true
+  bulk_available: true
+  access_methods: [api, bulk_download]
+  data_formats: [json, bulk]
+  date_coverage: broad federal + state historical
+  update_frequency: daily
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: api_key
+  cost: free
+  redistribution_rights: see Free Law Project terms; primarily public-domain opinions
+  connector_difficulty: low
+  priority: p0
+  test_status: untested
+  base_url: https://www.courtlistener.com/api/rest/v4
+  docs_url: https://www.courtlistener.com/help/api/rest/
+  notes: Opinions, oral arguments, judges, dockets, and the RECAP filing archive.
+
+- key: recap
+  jurisdiction: US
+  branch: judicial
+  material_types: [docket, filing, brief, exhibit]
+  source_name: RECAP Archive (via CourtListener)
+  source_type: trusted_mirror
+  api_available: true
+  bulk_available: true
+  access_methods: [api, bulk_download]
+  data_formats: [pdf, json]
+  date_coverage: documents already publicly mirrored
+  update_frequency: continuous (crowd-sourced)
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: false
+  full_text_available: true
+  authentication: api_key
+  cost: free
+  privacy_concerns: filings may contain personal identifiers; requires privacy scanning
+  connector_difficulty: medium
+  priority: p1
+  test_status: untested
+  base_url: https://www.courtlistener.com/api/rest/v4
+  docs_url: https://www.courtlistener.com/help/api/rest/
+  notes: Use RECAP for filings already publicly mirrored before falling back to PACER.
+
+- key: pacer
+  jurisdiction: US
+  branch: judicial
+  material_types: [docket, filing, transcript]
+  source_name: PACER + PACER Case Locator API
+  source_type: official_docket
+  api_available: true
+  bulk_available: false
+  access_methods: [api]
+  data_formats: [pdf, html]
+  date_coverage: federal court records
+  update_frequency: continuous
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: false
+  full_text_available: true
+  authentication: oauth (registration required)
+  cost: per_page
+  privacy_concerns: sealed/restricted material must never be indexed; PII scanning required
+  connector_difficulty: high
+  priority: p2
+  test_status: untested
+  base_url: https://pcl.uscourts.gov/pcl/
+  docs_url: https://pacer.uscourts.gov/
+  notes: >
+    Opt-in, user-initiated only. Never incur per-page fees without explicit
+    approval. Transcripts generally available after the initial 90-day period.
+
+- key: caselaw-access-project
+  jurisdiction: US
+  branch: judicial
+  material_types: [opinion]
+  source_name: Caselaw Access Project (CAP)
+  source_type: trusted_mirror
+  api_available: true
+  bulk_available: true
+  access_methods: [api, bulk_download]
+  data_formats: [json, bulk]
+  date_coverage: historical published U.S. cases (through ~2020)
+  update_frequency: static / periodic
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: none
+  cost: free
+  connector_difficulty: low
+  priority: p1
+  test_status: untested
+  base_url: https://case.law
+  docs_url: https://case.law/docs/
+  notes: Millions of published U.S. cases; bulk historical case-law data.
+
+- key: uscourts-rules
+  jurisdiction: US
+  branch: judicial
+  material_types: [court_rule]
+  source_name: U.S. Courts (Federal Rules, forms, local rules)
+  source_type: official
+  api_available: false
+  bulk_available: false
+  access_methods: [scraping]
+  data_formats: [pdf, html]
+  date_coverage: current + amendment history
+  update_frequency: periodic
+  point_in_time_support: false
+  stable_identifiers: false
+  citation_metadata: false
+  full_text_available: true
+  authentication: none
+  cost: free
+  connector_difficulty: medium
+  priority: p3
+  test_status: untested
+  base_url: https://www.uscourts.gov/rules-policies
+  docs_url: https://www.uscourts.gov/
+  notes: Federal Rules, national forms, local rules, standing orders, judge procedures.
+
+# ---- First state implementation: California ------------------------------
+- key: california-legislature
+  jurisdiction: US-CA
+  branch: legislative
+  material_types: [statute, statute_section, session_law, bill, constitution]
+  source_name: California Legislative Information
+  source_type: official
+  api_available: false
+  bulk_available: true
+  access_methods: [bulk_download, scraping]
+  data_formats: [xml, html]
+  date_coverage: current code + session history
+  update_frequency: per session
+  point_in_time_support: true
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: none
+  cost: free
+  redistribution_rights: California codes are public
+  connector_difficulty: high
+  priority: p1
+  test_status: untested
+  base_url: https://leginfo.legislature.ca.gov
+  docs_url: https://downloads.leginfo.legislature.ca.gov/
+  notes: California constitution, current statutory code, session laws, bill history.
+
+- key: california-oal
+  jurisdiction: US-CA
+  branch: administrative
+  material_types: [regulation, regulation_section]
+  source_name: California Code of Regulations (OAL / Westlaw-hosted CCR)
+  source_type: official
+  api_available: false
+  bulk_available: false
+  access_methods: [scraping]
+  data_formats: [html]
+  date_coverage: current
+  update_frequency: weekly (CA Regulatory Notice Register)
+  point_in_time_support: false
+  stable_identifiers: false
+  citation_metadata: true
+  full_text_available: true
+  authentication: none
+  cost: free
+  connector_difficulty: high
+  priority: p2
+  test_status: untested
+  base_url: https://oal.ca.gov/
+  docs_url: https://oal.ca.gov/publications/ccr/
+  notes: California Code of Regulations + California Regulatory Notice Register.
+
+- key: california-courts
+  jurisdiction: US-CA
+  branch: judicial
+  material_types: [opinion, court_rule]
+  source_name: California Courts (Supreme + Courts of Appeal opinions)
+  source_type: official
+  api_available: false
+  bulk_available: false
+  access_methods: [scraping]
+  data_formats: [pdf, html]
+  date_coverage: current + archive
+  update_frequency: per filing day
+  point_in_time_support: false
+  stable_identifiers: true
+  citation_metadata: true
+  full_text_available: true
+  authentication: none
+  cost: free
+  connector_difficulty: medium
+  priority: p1
+  test_status: untested
+  base_url: https://www.courts.ca.gov/opinions.htm
+  docs_url: https://www.courts.ca.gov/
+  notes: >
+    Prefer official CA courts opinions; cross-check coverage against
+    CourtListener and CAP. Open States can supply normalized legislative data.

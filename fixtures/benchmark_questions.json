@@ -1,0 +1,67 @@
+[
+  {
+    "id": "q-exact-statute-1",
+    "category": "exact_statutory_retrieval",
+    "question": "Find the federal statute governing unauthorized access to protected computers.",
+    "jurisdiction": ["US"],
+    "relevant_document_ids": ["us-usc-18-1030-2024"],
+    "controlling_document_ids": ["us-usc-18-1030-2024"]
+  },
+  {
+    "id": "q-case-interp-1",
+    "category": "case_interpretation",
+    "question": "What elements must the government prove under the Computer Fraud and Abuse Act?",
+    "jurisdiction": ["US"],
+    "relevant_document_ids": ["us-usc-18-1030-2024"],
+    "controlling_document_ids": []
+  },
+  {
+    "id": "q-circuit-split-1",
+    "category": "circuit_split",
+    "question": "How do the circuits differ on the meaning of 'exceeds authorized access' under 18 U.S.C. 1030?",
+    "jurisdiction": ["US"],
+    "relevant_document_ids": [],
+    "controlling_document_ids": []
+  },
+  {
+    "id": "q-historical-1",
+    "category": "historical_law",
+    "question": "What did 47 U.S.C. 230 say on January 1, 2018?",
+    "jurisdiction": ["US"],
+    "as_of": "2018-01-01",
+    "relevant_document_ids": [],
+    "controlling_document_ids": []
+  },
+  {
+    "id": "q-regulation-1",
+    "category": "regulations",
+    "question": "What are a hospital patient's rights under 42 CFR 482.13?",
+    "jurisdiction": ["US"],
+    "relevant_document_ids": [],
+    "controlling_document_ids": []
+  },
+  {
+    "id": "q-leg-history-1",
+    "category": "legislative_history",
+    "question": "What is the legislative history of the Infrastructure Investment and Jobs Act (Pub. L. 117-58)?",
+    "jurisdiction": ["US"],
+    "relevant_document_ids": [],
+    "controlling_document_ids": []
+  },
+  {
+    "id": "q-filing-1",
+    "category": "court_filings",
+    "question": "Find public briefs filed in cases interpreting the reasonable expectation of privacy in cell-site records.",
+    "jurisdiction": ["US"],
+    "relevant_document_ids": [],
+    "controlling_document_ids": []
+  },
+  {
+    "id": "q-state-1",
+    "category": "state_law",
+    "question": "What does California Civil Code section 1542 provide about general releases?",
+    "jurisdiction": ["US-CA"],
+    "relevant_document_ids": [],
+    "controlling_document_ids": []
+  }
+]

@@ -1,0 +1,26 @@
+[project]
+name = "legal-pipelines"
+version = "0.1.0"
+description = "Ingestion pipelines: ingest, normalize, citation-extraction, versioning, indexing."
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "legal-schema",
+    "citation-parser",
+    "legal-connectors",
+    "celery>=5.4",
+    "redis>=5.0",
+    "pydantic>=2.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/legal_pipelines"]
+
+[tool.uv.sources]
+legal-schema = { workspace = true }
+citation-parser = { workspace = true }
+legal-connectors = { workspace = true }
